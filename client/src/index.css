@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(240 5.88% 97.25%);
+  --foreground: hsl(210 25% 7.84%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(210 25% 7.84%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(210 25% 7.84%);
+  --primary: hsl(217.22 91.22% 59.80%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(220.91 39.29% 40.98%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(220 13% 91%);
+  --muted-foreground: hsl(215 16% 47%);
+  --accent: hsl(160.1 84.1% 39.4%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(214.3 31.8% 91.4%);
+  --input: hsl(214.3 31.8% 91.4%);
+  --ring: hsl(217.22 91.22% 59.80%);
+  --warning: hsl(42.1 86.4% 58.0%);
+  --warning-foreground: hsl(0 0% 100%);
+  --chart-1: hsl(217.22 91.22% 59.80%);
+  --chart-2: hsl(160.1 84.1% 39.4%);
+  --chart-3: hsl(42.1 86.4% 58.0%);
+  --chart-4: hsl(147.1 78.5% 41.96%);
+  --chart-5: hsl(341.5 75.2% 50.98%);
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(210 25% 7.84%);
+  --sidebar-primary: hsl(217.22 91.22% 59.80%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(220 13% 91%);
+  --sidebar-accent-foreground: hsl(217.22 91.22% 59.80%);
+  --sidebar-border: hsl(214.3 31.8% 91.4%);
+  --sidebar-ring: hsl(217.22 91.22% 59.80%);
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'Fira Code', monospace;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: hsl(222.2 84% 4.9%);
+  --foreground: hsl(210 40% 98%);
+  --card: hsl(222.2 84% 4.9%);
+  --card-foreground: hsl(210 40% 98%);
+  --popover: hsl(222.2 84% 4.9%);
+  --popover-foreground: hsl(210 40% 98%);
+  --primary: hsl(217.2 91.2% 59.8%);
+  --primary-foreground: hsl(222.2 84% 4.9%);
+  --secondary: hsl(217.2 32.6% 17.5%);
+  --secondary-foreground: hsl(210 40% 98%);
+  --muted: hsl(217.2 32.6% 17.5%);
+  --muted-foreground: hsl(215 20.2% 65.1%);
+  --accent: hsl(217.2 32.6% 17.5%);
+  --accent-foreground: hsl(210 40% 98%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(210 40% 98%);
+  --border: hsl(217.2 32.6% 17.5%);
+  --input: hsl(217.2 32.6% 17.5%);
+  --ring: hsl(224.3 76.3% 94.1%);
+  --chart-1: hsl(220 70% 50%);
+  --chart-2: hsl(160 60% 45%);
+  --chart-3: hsl(30 80% 55%);
+  --chart-4: hsl(280 65% 60%);
+  --chart-5: hsl(340 75% 55%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+  }
+}
+
+@layer components {
+  .graph-node {
+    @apply cursor-pointer transition-all duration-200;
+  }
+  
+  .graph-node.visited {
+    @apply text-accent;
+  }
+  
+  .graph-node.current {
+    @apply text-warning;
+  }
+  
+  .algorithm-step {
+    @apply p-3 rounded-lg border transition-all duration-200;
+  }
+  
+  .algorithm-step.active {
+    @apply bg-accent bg-opacity-10 border-accent border-opacity-20;
+  }
+  
+  .algorithm-step.completed {
+    @apply bg-muted border-border;
+  }
+}
